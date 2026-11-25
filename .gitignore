@@ -1,4 +1,5 @@
 .venv/
 data/processed/primary_face_crops/
+data/processed/alignment_preview/
 __pycache__/
 .pytest_cache/

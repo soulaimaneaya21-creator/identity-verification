@@ -2,42 +2,42 @@
 
 Dernière mise à jour : 2026-11-25
 
-## Diagnostic initial
+## Diagnostic de départ
 
-- Dépôt Git de départ : `d06f0b2` (`Add Haar and YuNet face detection comparison on IDSpace dataset`).
-- Évaluation existante : `experiments/manual_evaluation.csv`, annotations visuelles indicatives sur 12 images.
+- Dépôt initial : `d06f0b2` (`Add Haar and YuNet face detection comparison on IDSpace dataset`).
+- Évaluation des détecteurs : `experiments/manual_evaluation.csv`, annotations visuelles indicatives sur 12 images.
 - Environnement : `.venv` Python 3.11; OpenCV, NumPy, FastAPI, Streamlit, ReportLab et Pytest disponibles.
-- YuNet ONNX présent dans `models/`.
-- Données : 12 images de documents, sans paires carte-selfie ni selfies de validation.
-- `main.py` est vide et aucun README n'existait au démarrage.
+- Modèle YuNet ONNX présent dans `models/`.
+- Données : 12 images de documents; aucune paire carte-selfie et aucun selfie de validation.
+- `main.py` est vide; aucun README initial.
 
-## État des phases
+## Phases
 
 | Phase | Statut | État réel / preuve |
 |---|---|---|
-| 1. Sélection et extraction du portrait principal | TERMINÉ | `src/detection/primary_face_selector.py`, `experiments/run_primary_face_selection.py`; validé sur les 12 originaux. 9 visages principaux sélectionnés avec IoU ≥ 0,5 par rapport aux annotations; 3 retours indéterminés (YuNet n'a pas fourni de portrait principal fiable). 9 crops locaux dans `data/processed/primary_face_crops/`; tableau dans `experiments/primary_face_selection_results.csv`. Heuristique spécifique aux dispositions observées, pas généralisable sans validation élargie. |
-| 2. Détection et extraction du selfie | À VALIDER | Aucun jeu de selfies de validation fourni. |
-| 3. Alignement et normalisation | À VALIDER | À développer après validation de l'extraction; points YuNet disponibles. |
-| 4. DeepFace / embeddings | À VALIDER | Pas installé ni implémenté. |
+| 1. Sélection et extraction du portrait principal | TERMINÉ | Sélecteur conservateur YuNet dans `src/detection/primary_face_selector.py`. Sur 12 originaux, sélection de 9 portraits dont IoU ≥ 0,5 avec les annotations; 3 sorties indéterminées. Résultats et crops : `experiments/primary_face_selection_results.csv`, `data/processed/primary_face_crops/`. Heuristique limitée aux dispositions du dataset. |
+| 2. Détection et extraction du selfie | TERMINÉ (prototype technique) | `src/detection/selfie_face_extractor.py` vérifie format, résolution, nombre de visages, taille, luminosité et netteté et extrait un crop avec points YuNet. 7 tests ciblent réussite, erreurs et contrôles. Aucun selfie réel n'est disponible pour calibration. |
+| 3. Alignement et normalisation géométrique | TERMINÉ (prototype) | `src/recognition/face_alignment.py` aligne les cinq points YuNet sur un canevas 112×112. Aperçu avant/après créé dans `data/processed/alignment_preview/`. La disposition cible est un choix interne, pas encore validé pour le modèle de reconnaissance. |
+| 4. DeepFace / embeddings | À VALIDER | Pas encore intégré. À choisir selon compatibilité, poids et temps CPU. |
 | 5. Comparaison d'embeddings | À VALIDER | Pas implémentée. |
 | 6. Dataset de paires | BLOQUÉ | Aucune paire carte-selfie avec consentement disponible; ne pas fabriquer de validation. |
-| 7. Calibration du seuil | BLOQUÉ | Dépend d'un dataset de paires positif/négatif valide. |
-| 8. Moteur complet | À VALIDER | Dépend des phases de reconnaissance et d'un seuil étayé. |
-| 9. API FastAPI | À VALIDER | FastAPI installé, aucun endpoint du projet. |
-| 10. Interface Streamlit | À VALIDER | Streamlit installé, aucun écran du projet. |
-| 11. Rapport PDF | À VALIDER | ReportLab installé, aucun générateur du projet. |
-| 12. Tests et validation globale | EN COURS | 15 tests Pytest passent. Tests historiques convertis en assertions non interactives basées sur le dataset présent. Tests de bout en bout et performance restent à faire. |
-| 13. Sécurité et confidentialité | EN COURS | Crops générés ignorés par Git; pas de stockage d'embeddings; contrôles et documentation à poursuivre. |
-| 14. Documentation technique | EN COURS | Ce fichier suit les phases; README à créer. |
-| 15. Rapport académique | À VALIDER | À rédiger à partir des fonctionnalités et résultats effectivement établis. |
+| 7. Calibration du seuil | BLOQUÉ | Dépend de paires positives/négatives valides et séparées en ensembles indépendants. |
+| 8. Moteur complet | À VALIDER | Dépend des phases de reconnaissance et d'un seuil justifié. |
+| 9. API FastAPI | À VALIDER | Installée, aucun endpoint encore. |
+| 10. Interface Streamlit | À VALIDER | Installée, aucune interface encore. |
+| 11. Rapport PDF | À VALIDER | ReportLab installé, aucun générateur encore. |
+| 12. Tests et validation globale | EN COURS | 26 tests écrits ou adaptés; lancer la suite complète après les phases courantes. Tests end-to-end/performance restent à faire. |
+| 13. Sécurité et confidentialité | EN COURS | Crops de démonstration ignorés par Git; pas de stockage d'embeddings. Contrôles à poursuivre. |
+| 14. Documentation technique | EN COURS | `PROGRESS.md` tenu à jour; README à créer. |
+| 15. Rapport académique | À VALIDER | À rédiger à partir des fonctionnalités et mesures réellement établies. |
 | 16. Soutenance | À VALIDER | À finaliser après résultats complets. |
 
 ## Décisions et limites
 
-- YuNet est conservé comme détecteur principal et Haar comme référence expérimentale.
-- La sélection utilise la position, la taille relative et une règle d'ambiguïté; elle ne choisit pas le plus grand visage sans contrôle.
-- Pour ce dataset, le portrait attendu est dans la moitié gauche. Les images qui ne respectent pas cette hypothèse ou n'offrent pas de candidat assez grand sont déclarées indéterminées.
-- Les trois images indéterminées sont `inclined_02.jpg`, `normal_01.jpg` et `normal_03.jpg`.
-- Les annotations manuelles sont indicatives; le résultat 9/9 accepté n'est pas une validation statistique indépendante.
-- Aucun seuil de vérification faciale ne sera annoncé avant d'avoir un jeu de paires indépendant.
-- Ne pas inclure dans Git les images extraites ou embeddings biométriques.
+- YuNet reste détecteur principal; Haar est conservé pour les comparaisons.
+- La sélection de portrait utilise position, taille relative et règle d'ambiguïté; en cas de doute, elle renvoie indéterminé.
+- Les seuils de qualité du selfie (160 px de côté, 80 px de visage, luminosité 40–230, variance Laplacien 20) sont des valeurs provisoires configurables, pas des seuils validés expérimentalement.
+- Les landmarks YuNet sont ordonnés selon OpenCV : œil droit, œil gauche, pointe du nez, commissure droite, commissure gauche. La normalisation géométrique n'est pas une probabilité de ressemblance.
+- Les annotations de portrait sont visuelles et indicatives; les résultats ne constituent pas une validation statistique indépendante.
+- Aucun seuil MATCH/NON-MATCH n'est annoncé avant un dataset de paires indépendant.
+- Les crops générés et futures données biométriques restent ignorés par Git.
