@@ -1,5 +1,10 @@
 .venv/
 data/processed/primary_face_crops/
 data/processed/alignment_preview/
+models/.deepface/
+data/pairs/*.csv
+!data/pairs/pairs_manifest_template.csv
+experiments/calibration_metrics.json
 __pycache__/
 .pytest_cache/
+work/

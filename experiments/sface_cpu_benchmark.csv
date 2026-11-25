@@ -1,0 +1,2 @@
+﻿model,engine,sample,embedding_dimensions,weights_mb,first_call_ms,warmup_calls,warm_calls,warm_median_ms,warm_mean_ms,warm_p95_ms,rss_before_model_mb,rss_after_model_mb,rss_delta_mb,providers_available,interpretation
+SFace,ONNX Runtime CPUExecutionProvider,inclined_01.jpg,128,36.9,670.91,2,10,22.18,22.31,25.92,111.5,187.13,75.62,AzureExecutionProvider;CPUExecutionProvider,Une image documentaire synthétique; premier appel modèle déjà en cache; les mesures ne valident pas l'exactitude d'identité.
