@@ -1,35 +1,23 @@
-import cv2
-import matplotlib.pyplot as plt
 from pathlib import Path
 
-# 1. Définir le chemin de l'image
-image_path = Path("data/raw/test_image1.png"
-"")
+from src.utils.image_preprocessing import convert_to_grayscale, resize_image
+from src.utils.image_utils import load_image
 
-# 2. Vérifier que le fichier existe
-if not image_path.exists():
-    print("Erreur : l'image n'existe pas.")
-else:
-    # 3. Lire l'image avec OpenCV
-    image = cv2.imread(str(image_path))
 
-    # 4. Vérifier que l'image est correctement chargée
-    if image is None:
-        print("Erreur : impossible de lire cette image.")
-    else:
-        # 5. Récupérer les dimensions
-        hauteur, largeur, canaux = image.shape
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-        print("Image chargée avec succès !")
-        print("Largeur :", largeur, "pixels")
-        print("Hauteur :", hauteur, "pixels")
-        print("Nombre de canaux :", canaux)
 
-        # 6. Convertir BGR vers RGB
-        image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+def test_grayscale_conversion_preserves_spatial_dimensions():
+    image = load_image(PROJECT_ROOT / "data/raw/comparison/document_mobile/normal/normal_02.jpg")
+    gray = convert_to_grayscale(image)
 
-        # 7. Afficher l'image
-        plt.imshow(image_rgb)
-        plt.title("Image de test")
-        plt.axis("off")
-        plt.show()
+    assert gray.shape == image.shape[:2]
+    assert gray.ndim == 2
+
+
+def test_resize_limits_width_and_preserves_aspect_ratio():
+    image = load_image(PROJECT_ROOT / "data/raw/comparison/document_mobile/normal/normal_03.jpg")
+    resized = resize_image(image, width=640)
+
+    assert resized.shape[1] == 640
+    assert abs(resized.shape[0] / resized.shape[1] - image.shape[0] / image.shape[1]) < 0.002

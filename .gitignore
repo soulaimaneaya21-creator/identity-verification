@@ -1,1 +1,4 @@
 .venv/
+data/processed/primary_face_crops/
+__pycache__/
+.pytest_cache/

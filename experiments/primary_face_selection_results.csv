@@ -1,0 +1,13 @@
+﻿image,yunet_faces,selection_status,selected_box_xywh,selected_confidence,primary_reference_iou,crop_path,reason
+difficult_01.jpg,2,selected,"[38, 238, 66, 96]",0.9294,0.7021,data/processed/primary_face_crops/difficult_01_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+difficult_02.jpg,2,selected,"[51, 75, 45, 59]",0.9119,0.6932,data/processed/primary_face_crops/difficult_02_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+difficult_03.jpg,2,selected,"[61, 145, 55, 73]",0.9157,0.7648,data/processed/primary_face_crops/difficult_03_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+inclined_01.jpg,1,selected,"[178, 556, 114, 108]",0.8871,0.7976,data/processed/primary_face_crops/inclined_01_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+inclined_02.jpg,1,indeterminate,,,,,Aucun candidat ne satisfait les critères de taille et de position; le portrait principal peut être manqué ou situé dans une autre zone.
+inclined_03.jpg,3,selected,"[260, 504, 136, 120]",0.8944,0.8551,data/processed/primary_face_crops/inclined_03_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+inclined_04.jpg,2,selected,"[253, 500, 145, 128]",0.8944,0.9512,data/processed/primary_face_crops/inclined_04_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+normal_01.jpg,1,indeterminate,,,,,Aucun candidat ne satisfait les critères de taille et de position; le portrait principal peut être manqué ou situé dans une autre zone.
+normal_02.jpg,2,selected,"[54, 125, 103, 137]",0.9021,0.7608,data/processed/primary_face_crops/normal_02_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+normal_03.jpg,1,indeterminate,,,,,Aucun candidat ne satisfait les critères de taille et de position; le portrait principal peut être manqué ou situé dans une autre zone.
+normal_04.jpg,2,selected,"[147, 157, 110, 147]",0.8944,0.7598,data/processed/primary_face_crops/normal_04_primary.png,Candidat de taille suffisante dans la zone gauche du document.
+normal_05.jpg,2,selected,"[239, 316, 91, 106]",0.9294,0.827,data/processed/primary_face_crops/normal_05_primary.png,Candidat de taille suffisante dans la zone gauche du document.

@@ -1,39 +1,29 @@
-import cv2
-import matplotlib.pyplot as plt
+from pathlib import Path
 
+import numpy as np
+
+from src.detection.face_detector_yunet import detect_faces_yunet, draw_faces_yunet
 from src.utils.image_utils import load_image
 
-from src.detection.face_detector_yunet import (
-    detect_faces_yunet,
-    draw_faces_yunet
-)
 
-# 1. Charger l'image
-image = load_image("data/raw/test_image1.png")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SAMPLE_IMAGE = PROJECT_ROOT / "data/raw/comparison/document_mobile/normal/normal_02.jpg"
 
-# 2. Détecter les visages
-faces = detect_faces_yunet(image)
 
-# 3. Afficher le nombre de visages
-print("Nombre de visages détectés avec YuNet :", len(faces))
+def test_yunet_returns_valid_detection_rows():
+    image = load_image(SAMPLE_IMAGE)
 
-# 4. Afficher les scores
-for i, face in enumerate(faces):
-    print(
-        f"Visage {i + 1} - Confiance : {face[14]:.4f}"
-    )
+    faces = detect_faces_yunet(image, confidence=0.5)
 
-# 5. Dessiner les résultats
-result = draw_faces_yunet(image, faces)
+    assert len(faces) == 2
+    assert np.asarray(faces).shape[1] == 15
+    assert np.all(np.asarray(faces)[:, 14] >= 0.5)
 
-# 6. Convertir BGR en RGB
-result_rgb = cv2.cvtColor(
-    result,
-    cv2.COLOR_BGR2RGB
-)
 
-# 7. Afficher l'image
-plt.imshow(result_rgb)
-plt.title("Détection faciale avec YuNet")
-plt.axis("off")
-plt.show()
+def test_drawing_yunet_results_preserves_image_shape():
+    image = load_image(SAMPLE_IMAGE)
+    faces = detect_faces_yunet(image, confidence=0.5)
+    result = draw_faces_yunet(image, faces)
+
+    assert result.shape == image.shape
+    assert not np.shares_memory(result, image)
