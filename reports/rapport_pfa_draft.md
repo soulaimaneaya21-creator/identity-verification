@@ -67,13 +67,13 @@ Un embedding est un vecteur numérique calculé à partir d'un visage aligné. L
 
 ## 6. Technologies étudiées
 
-Le système utilise Python, OpenCV, NumPy, DeepFace/SFace, ONNX Runtime, FastAPI, Streamlit, ReportLab et Pytest. Le détecteur YuNet fournit les points nécessaires à l'alignement; SFace calcule les embeddings; l'API et l'interface appellent le moteur de vérification.
+Le système utilise Python, OpenCV, NumPy, DeepFace/SFace, ONNX Runtime, FastAPI, Streamlit et Pytest. Le détecteur YuNet fournit les points nécessaires à l'alignement; SFace calcule les embeddings; l'API et l'interface appellent le moteur de vérification.
 
 Dans la mesure CPU consignée, SFace produit 128 dimensions. Le premier appel après téléchargement des poids mesuré a pris 670,91 ms; après deux échauffements, la médiane de dix appels était de 22,18 ms, la moyenne de 22,31 ms et le 95e percentile de 25,92 ms. Le RSS du processus a augmenté d'environ 75,62 MiB après chargement. Il s'agit d'une mesure sur une image documentaire synthétique et d'un environnement donné, non d'un benchmark comparatif de modèles.
 
 ## 7. Conception et architecture
 
-La chaîne logicielle est organisée en modules : `src/detection` pour la sélection du portrait et le contrôle du selfie, `src/recognition` pour l'alignement et SFace, `src/verification` pour la comparaison, le calibrage et l'orchestration, `src/api` pour FastAPI, `frontend` pour Streamlit et `src/utils` pour le rapport PDF.
+La chaîne logicielle est organisée en modules : `src/detection` pour la sélection du portrait et le contrôle du selfie, `src/recognition` pour l'alignement et SFace, `src/verification` pour la comparaison, le calibrage et l'orchestration, `src/api` pour FastAPI et l'authentification locale, `frontend` pour Streamlit.
 
 Le pipeline prend une image documentaire et un selfie. Il valide les images, sélectionne un portrait, détecte un seul visage selfie exploitable, aligne les visages, calcule deux embeddings, puis retourne une mesure. Tant qu'aucun seuil calibré n'est configuré, le résultat est `INDETERMINATE`.
 
@@ -146,7 +146,7 @@ Les prochaines étapes scientifiques sont de constituer un dataset consenti et �
 
 ## 19. Conclusion générale
 
-Le PFA a produit un prototype modulaire qui relie sélection de portrait, contrôle selfie, alignement, SFace, comparaison numérique, API locale, interface et rapport PDF. Dans l'évaluation documentaire actuelle, YuNet présente le meilleur compromis observé, principalement grâce à moins de faux positifs et au meilleur F1, tandis que Haar garde un rappel légèrement supérieur.
+Le PFA a produit un prototype modulaire qui relie sélection de portrait, contrôle selfie, alignement, SFace, comparaison numérique, API locale et interface avec inscription et connexion. Dans l'évaluation documentaire actuelle, YuNet présente le meilleur compromis observé, principalement grâce à moins de faux positifs et au meilleur F1, tandis que Haar garde un rappel légèrement supérieur.
 
 La contribution la plus importante est la séparation entre fonctionnement technique et preuve d'identité. Sans un jeu de paires carte-selfie représentatif et consenti, l'équipe ne peut justifier de seuil MATCH/NON-MATCH. Le prototype doit donc demeurer expérimental et retourner `INDETERMINATE` pour la comparaison faciale.
 

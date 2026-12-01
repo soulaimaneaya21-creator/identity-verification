@@ -10,7 +10,7 @@
 | 2:45–4:00 | Haar Cascade et YuNet | IoU ≥ 0,5 apparie une détection à une annotation; un doublon compte comme faux positif. |
 | 4:00–5:00 | Résultats détection | Présenter TP/FP/FN, précision, rappel, F1 et l'influence d'une image coûteuse. |
 | 5:00–6:30 | Pipeline de traitement | Sélection du portrait, contrôle selfie, alignement cinq points, embedding SFace, distance cosinus. |
-| 6:30–7:30 | Prototype logiciel | Démontrer brièvement l'interface locale, l'API, les statuts et le rapport PDF. |
+| 6:30–7:30 | Prototype logiciel | Démontrer brièvement l'inscription, l'interface locale, l'API protégée et le parcours de vérification. |
 | 7:30–8:30 | Performance et tests | 52 tests, mesures CPU SFace et limites de généralisation. |
 | 8:30–10:00 | Résultats et limites | Le prototype technique marche; le seuil d'identité n'est pas calibré. |
 | 10:00–11:15 | Confidentialité et risques | Traitement local, pas de persistance des embeddings, pas de vérification de vivacité ou authenticité. |
@@ -21,7 +21,7 @@
 1. Lancer l'application liée uniquement à `127.0.0.1`.
 2. Montrer les contrôles d'entrée et l'avertissement sur le seuil non calibré.
 3. Avec des images synthétiques de démonstration autorisées, montrer les résultats techniques et le statut `INDETERMINATE`.
-4. Montrer le rapport PDF sans visage ni embedding.
+4. Expliquer les mesures affichées et rappeler qu'aucune décision d'identité n'est possible sans seuil calibré.
 5. Préciser que cette démonstration valide le flux logiciel, pas l'identité.
 
 ## Questions possibles du jury et réponses

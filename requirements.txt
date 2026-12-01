@@ -41,7 +41,6 @@ httpx==0.28.1
 python-dateutil==4.0.0
 python-multipart==0.0.33
 referencing==0.37.0
-reportlab==5.1.0
 requests==2.34.2
 rpds-py==2026.9.1
 starlette==1.10.0

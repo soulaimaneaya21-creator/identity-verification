@@ -19,6 +19,7 @@ class SelfieResult:
     confidence: Optional[float] = None
     brightness: Optional[float] = None
     sharpness: Optional[float] = None
+    detection_count: int = 0
 
 
 def process_selfie(
@@ -64,7 +65,8 @@ def process_selfie(
     detections = detect_faces_yunet(image, confidence=0.5)
     if len(detections) == 0:
         return SelfieResult(
-            "no_face", "Aucun visage détecté.", brightness=brightness, sharpness=sharpness
+            "no_face", "Aucun visage détecté.", brightness=brightness, sharpness=sharpness,
+            detection_count=0,
         )
     if len(detections) > 1:
         return SelfieResult(
@@ -72,13 +74,14 @@ def process_selfie(
             f"{len(detections)} visages détectés; un selfie avec un seul visage est requis.",
             brightness=brightness,
             sharpness=sharpness,
+            detection_count=len(detections),
         )
 
     detection = np.asarray(detections[0], dtype=float).reshape(-1)
     if detection.size < 15 or not np.isfinite(detection[:15]).all():
         return SelfieResult(
             "invalid_detection", "La sortie YuNet est incomplète ou non finie.",
-            brightness=brightness, sharpness=sharpness,
+            brightness=brightness, sharpness=sharpness, detection_count=1,
         )
 
     x, y, box_width, box_height = detection[:4]
@@ -88,6 +91,7 @@ def process_selfie(
             f"Visage trop petit : {box_width:.0f}×{box_height:.0f} px; minimum {min_face_side} px.",
             brightness=brightness,
             sharpness=sharpness,
+            detection_count=1,
         )
     if brightness < min_brightness or brightness > max_brightness:
         return SelfieResult(
@@ -95,6 +99,7 @@ def process_selfie(
             f"Luminosité moyenne hors plage [{min_brightness:.0f}, {max_brightness:.0f}].",
             brightness=brightness,
             sharpness=sharpness,
+            detection_count=1,
         )
     if sharpness < min_sharpness:
         return SelfieResult(
@@ -102,6 +107,7 @@ def process_selfie(
             f"Image potentiellement floue : variance Laplacien {sharpness:.1f} < {min_sharpness:.1f}.",
             brightness=brightness,
             sharpness=sharpness,
+            detection_count=1,
         )
 
     pad_x = int(round(box_width * margin))
@@ -114,7 +120,7 @@ def process_selfie(
     if crop.size == 0:
         return SelfieResult(
             "invalid_detection", "La boîte du visage ne recouvre pas l'image.",
-            brightness=brightness, sharpness=sharpness,
+            brightness=brightness, sharpness=sharpness, detection_count=1,
         )
 
     landmarks = detection[4:14].reshape(5, 2).astype(np.float32)
@@ -127,4 +133,5 @@ def process_selfie(
         confidence=float(detection[14]),
         brightness=brightness,
         sharpness=sharpness,
+        detection_count=1,
     )

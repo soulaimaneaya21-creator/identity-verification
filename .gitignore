@@ -4,6 +4,9 @@ data/processed/alignment_preview/
 models/.deepface/
 data/pairs/*.csv
 !data/pairs/pairs_manifest_template.csv
+data/identity_users.sqlite3
+data/identity_users.sqlite3-shm
+data/identity_users.sqlite3-wal
 experiments/calibration_metrics.json
 __pycache__/
 .pytest_cache/

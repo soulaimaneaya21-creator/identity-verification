@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_valid_pipeline_returns_distance_but_no_uncalibrated_match(monkeypatch):
-    vectors = iter([np.array([1.0, 0.0]), np.array([0.0, 1.0])])
+    embeddings = [np.array([1.0, 0.0]), np.array([0.0, 1.0])]
+    vectors = iter(embeddings)
     monkeypatch.setattr(engine, "extract_embedding", lambda image: next(vectors))
     card = load_image(ROOT / "data/raw/comparison/document_mobile/normal/normal_02.jpg")
     selfie = load_image(ROOT / "data/raw/comparison/document_mobile/inclined/inclined_01.jpg")
@@ -22,6 +23,16 @@ def test_valid_pipeline_returns_distance_but_no_uncalibrated_match(monkeypatch):
     assert result.code == "THRESHOLD_NOT_CALIBRATED"
     assert result.cosine_distance == 1.0
     assert result.cosine_similarity == 0.0
+    assert result.threshold_used is None
+    assert result.threshold_calibrated is False
+    assert result.card_face_detection["detector"] == "YuNet"
+    assert result.card_face_detection["selected_box_xywh"] is not None
+    assert result.selfie_face_detection["count"] == 1
+    assert result.card_face_preview.size > 0
+    assert result.selfie_face_preview.size > 0
+    assert "card_face_preview" not in result.to_dict()
+    assert "0.000000" in result.to_dict()["interpretation"] or "seuil" in result.to_dict()["interpretation"].lower()
+    assert all(np.count_nonzero(vector) == 0 for vector in embeddings)
 
 
 def test_ambiguous_card_does_not_continue_to_embedding(monkeypatch):
